@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ARCHIVE // 333 — Для Неллы</title>
+<style>
+  :root { --bg:#F2EFE9; --card:#FAF8F5; --ink:#181818; --muted:#6E6B64; --accent:#E04826; --line:#181818; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--ink); font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; display:flex; justify-content:center; }
+  .wrap { width:100%; max-width:420px; display:flex; flex-direction:column; gap:14px; }
+  .pill { display:flex; justify-content:space-between; align-items:center; border:1.5px solid var(--line); border-radius:99px; padding:10px 16px; background:var(--card); font-size:12px; font-weight:700; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; margin-right:8px; }
+  .intro { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:14px; line-height:1.45; color:#333; margin:2px 4px; }
+  .unit { border:1.5px solid var(--line); border-radius:16px; background:var(--card); padding:16px; }
+  .u-head { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--muted); margin-bottom:12px; letter-spacing:.04em; }
+  .badge { border:1px solid var(--line); border-radius:6px; padding:2px 7px; color:var(--ink); font-weight:700; }
+  .deck { background:#EAE6DF; border:1px solid rgba(0,0,0,.15); border-radius:12px; padding:14px; }
+  .reels { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .reel { width:46px; height:46px; border:1.5px solid var(--line); border-radius:50%; position:relative; flex-shrink:0; }
+  .reel::before { content:""; position:absolute; inset:6px; border:1px dashed var(--line); border-radius:50%; }
+  .reel::after { content:""; position:absolute; top:50%; left:50%; width:12px; height:12px; margin:-6px; border:1.5px solid var(--line); border-radius:50%; background:var(--card); }
+  .spin { animation:rot 3s linear infinite; }
+  @keyframes rot { to { transform:rotate(360deg); } }
+  .track-info { text-align:center; overflow:hidden; }
+  .t-title { font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .t-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  .bar-wrap { margin:12px 0 6px; height:14px; display:flex; align-items:center; cursor:pointer; }
+  .bar { width:100%; height:6px; border:1px solid var(--line); border-radius:99px; background:var(--card); overflow:hidden; }
+  .fill { height:100%; width:0%; background:var(--accent); }
+  .times { display:flex; justify-content:space-between; font-size:10px; color:var(--muted); }
+  .btns { display:grid; grid-template-columns:1.4fr 1fr; gap:10px; margin-top:12px; }
+  button { font-family:inherit; font-size:12px; font-weight:700; border:1.5px solid var(--line); border-radius:10px; padding:12px; cursor:pointer; background:var(--card); color:var(--ink); }
+  button:active { transform:translateY(1px); }
+  .btn-play { background:var(--accent); color:#fff; }
+  .scratch-box { position:relative; border:1px solid rgba(0,0,0,.2); border-radius:12px; overflow:hidden; background:#fff; min-height:190px; }
+  .secret { padding:16px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:13.5px; line-height:1.5; color:var(--ink); }
+  .secret b { display:block; font-family:ui-monospace,monospace; font-size:11px; color:var(--accent); margin-bottom:8px; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+  .receipt { background:#fff; border:1px dashed #999; padding:14px; margin-top:12px; font-size:11.5px; line-height:1.55; }
+  .r-top { text-align:center; border-bottom:1px dashed #999; padding-bottom:8px; margin-bottom:10px; }
+  .r-row { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; opacity:0; transform:translateY(4px); transition:.25s; }
+  .r-row.show { opacity:1; transform:none; }
+  .r-foot { display:none; text-align:center; border-top:1px dashed #999; padding-top:10px; margin-top:10px; font-size:11px; }
+  .barcode { height:26px; margin:8px auto 4px; width:160px; background:repeating-linear-gradient(90deg,#181818 0 2px,transparent 2px 5px,#181818 5px 8px,transparent 8px 10px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pill">
+    <span><i class="dot"></i>ДЛЯ НЕЛЛЫ // СИГНАЛ № 333</span>
+    <span>22:33</span>
+  </div>
+  <p class="intro">Высоковольтные провода между двумя городами. Включи звук, прежде чем стирать карточку.</p>
+
+  <div class="unit">
+    <div class="u-head"><span>UNIT 01 // ПРОИГРЫВАТЕЛЬ</span><span class="badge" id="st">STANDBY</span></div>
+    <div class="deck">
+      <div class="reels">
+        <div class="reel" id="r1"></div>
+        <div class="track-info">
+          <div class="t-title">who am i - nttrl — провода</div>
+          <div class="t-sub">slowed + reverb</div>
+        </div>
+        <div class="reel" id="r2"></div>
+      </div>
+      <div class="bar-wrap" id="seek"><div class="bar"><div class="fill" id="fill"></div></div></div>
+      <div class="times"><span id="cur">00:00</span><span>TAPE: PROVODA.MP3</span><span id="dur">--:--</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn-play" id="playBtn">▶ PLAY TRACK</button>
+      <button id="spdBtn">SPEED 1.0X</button>
+    </div>
+    <audio id="aud" src="provoda.mp3" preload="metadata" loop></audio>
+  </div>
+
+  <div class="unit">
+    <div class="u-head"><span>UNIT 02 // СКРЫТОЕ СООБЩЕНИЕ</span><span id="pct">0% CLEARED</span></div>
+    <div class="scratch-box" id="sBox">
+      <div class="secret">
+        <b>ДЛЯ НЕЛЛЫ // ЛИЧНО</b>
+        Знаешь, иногда между людьми тысячи километров и разные города — но ощущение такое, будто мы всё равно на одной волне. Как те самые провода из твоего трека, которые тянутся через ночь и не дают связи оборваться. Ты для меня по-настоящему близкий и дорогой человек, и я очень ценю всё, что между нами есть, независимо от расстояния.
+      </div>
+      <canvas id="pad"></canvas>
+    </div>
+  </div>
+
+  <div class="unit">
+    <div class="u-head"><span>UNIT 03 // ТЕРМОПРИНТЕР</span><span class="badge">READY</span></div>
+    <button style="width:100%" id="prBtn">🖨 РАСПЕЧАТАТЬ ЧЕК № 333</button>
+    <div class="receipt">
+      <div class="r-top"><b>ЧЕК № 333</b><br>ПОЛУЧАТЕЛЬ: ИОНЕЛА (НЕЛЛА)</div>
+      <div id="rList"><div style="text-align:center;color:#777">[ НАЖМИ КНОПКУ ВЫШЕ ]</div></div>
+      <div class="r-foot" id="rFoot">
+        <div class="barcode"></div>
+        РАССТОЯНИЕ — ВРЕМЕННО. СВЯЗЬ — НАВСЕГДА.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const aud = document.getElementById('aud'), playBtn = document.getElementById('playBtn'),
+      spdBtn = document.getElementById('spdBtn'), st = document.getElementById('st'),
+      r1 = document.getElementById('r1'), r2 = document.getElementById('r2'),
+      fill = document.getElementById('fill'), cur = document.getElementById('cur'), dur = document.getElementById('dur');
+
+const fmt = s => isNaN(s) ? '--:--' : String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+aud.addEventListener('loadedmetadata', () => dur.textContent = fmt(aud.duration));
+aud.addEventListener('error', () => st.textContent = 'NO MP3');
+aud.addEventListener('timeupdate', () => {
+  cur.textContent = fmt(aud.currentTime);
+  if (aud.duration) fill.style.width = (aud.currentTime / aud.duration * 100) + '%';
+});
+
+playBtn.onclick = () => {
+  if (aud.paused) {
+    aud.play().then(() => {
+      playBtn.textContent = '❚❚ PAUSE'; st.textContent = 'PLAYING';
+      r1.classList.add('spin'); r2.classList.add('spin');
+    }).catch(() => st.textContent = 'ERR');
+  } else {
+    aud.pause(); playBtn.textContent = '▶ PLAY TRACK'; st.textContent = 'PAUSED';
+    r1.classList.remove('spin'); r2.classList.remove('spin');
+  }
+};
+
+let slow = false;
+spdBtn.onclick = () => {
+  slow = !slow;
+  aud.preservesPitch = false;
+  aud.playbackRate = slow ? 0.88 : 1.0;
+  spdBtn.textContent = slow ? 'SPEED 0.88X' : 'SPEED 1.0X';
+};
+
+document.getElementById('seek').onclick = e => {
+  if (!aud.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  aud.currentTime = ((e.clientX - r.left) / r.width) * aud.duration;
+};
+
+const pad = document.getElementById('pad'), ctx = pad.getContext('2d'), pct = document.getElementById('pct');
+function initPad() {
+  const b = document.getElementById('sBox').getBoundingClientRect();
+  pad.width = b.width; pad.height = b.height;
+  ctx.fillStyle = '#C9C4BA'; ctx.fillRect(0, 0, pad.width, pad.height);
+  ctx.fillStyle = '#181818'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+  ctx.fillText('[ СОТРИ СЛОЙ ПАЛЬЦЕМ ]', pad.width / 2, pad.height / 2 + 4);
+}
+window.addEventListener('load', initPad);
+
+let down = false, moves = 0;
+function scratch(x, y) {
+  const r = pad.getBoundingClientRect();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.arc(x - r.left, y - r.top, 22, 0, Math.PI * 2); ctx.fill();
+  if (++moves % 8 === 0) {
+    const d = ctx.getImageData(0, 0, pad.width, pad.height).data;
+    let clear = 0;
+    for (let i = 3; i < d.length; i += 32) if (d[i] === 0) clear++;
+    const p = Math.min(100, Math.round(clear / (d.length / 32) * 100));
+    pct.textContent = p + '% CLEARED';
+    if (p > 65) { pad.style.display = 'none'; pct.textContent = '100% CLEARED'; }
+  }
+}
+pad.onpointerdown = e => { down = true; scratch(e.clientX, e.clientY); };
+window.onpointerup = () => down = false;
+pad.onpointermove = e => { if (down) scratch(e.clientX, e.clientY); };
+
+const lines = [
+  ['01. ВЫСОКОВОЛЬТНЫЕ ПРОВОДА', 'АКТИВНЫ'],
+  ['02. СИНХРОНИЗАЦИЯ ГОРОДОВ', '100%'],
+  ['03. ЗНАК ВСЕЛЕННОЙ', '333'],
+  ['04. ЦЕННОСТЬ ЧЕЛОВЕКА', 'БЕСЦЕННО']
+];
+document.getElementById('prBtn').onclick = function() {
+  this.disabled = true;
+  const list = document.getElementById('rList'); list.innerHTML = '';
+  lines.forEach((l, i) => {
+    setTimeout(() => {
+      const row = document.createElement('div'); row.className = 'r-row';
+      row.innerHTML = `<span>${l[0]}</span><b>${l[1]}</b>`;
+      list.appendChild(row);
+      requestAnimationFrame(() => row.classList.add('show'));
+      if (i === lines.length - 1) document.getElementById('rFoot').style.display = 'block';
+    }, i * 350);
+  });
+};
+</script>
+</body>
+</html>
