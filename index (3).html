@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ARCHIVE // 333 — Для Неллы</title>
+<style>
+  :root {
+    --bg: #EFECE6;
+    --dot: rgba(24,24,24,0.12);
+    --card: #FAF8F5;
+    --deck: #E6E1D8;
+    --ink: #181818;
+    --muted: #6C6861;
+    --accent: #E04826;
+    --line: #181818;
+    --shadow: 0 3px 0 #181818;
+  }
+  body.dark {
+    --bg: #121212;
+    --dot: rgba(255,255,255,0.08);
+    --card: #1B1B1B;
+    --deck: #242424;
+    --ink: #F2EFE9;
+    --muted: #9A968E;
+    --accent: #FF5530;
+    --line: #3D3D3D;
+    --shadow: 0 3px 0 #000000;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 18px 14px 32px;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 14px 14px;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    display: flex; justify-content: center;
+    transition: background .25s, color .25s;
+  }
+  .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pill {
+    display: flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line); border-radius: 99px;
+    padding: 8px 14px; background: var(--card);
+    font-size: 11px; font-weight: 700; box-shadow: var(--shadow);
+  }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .mode-btn {
+    border: 1.5px solid var(--line); border-radius: 99px;
+    padding: 8px 12px; background: var(--card); color: var(--ink);
+    font-family: inherit; font-size: 11px; font-weight: 700;
+    cursor: pointer; box-shadow: var(--shadow);
+  }
+  .intro {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0 4px;
+  }
+  .unit {
+    border: 1.5px solid var(--line); border-radius: 16px;
+    background: var(--card); padding: 16px; box-shadow: var(--shadow);
+  }
+  .u-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; color: var(--muted); margin-bottom: 12px; letter-spacing: .05em;
+  }
+  .badge {
+    border: 1px solid var(--line); border-radius: 5px;
+    padding: 2px 7px; color: var(--ink); font-weight: 700; font-size: 10px;
+  }
+  .deck {
+    background: var(--deck); border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 14px;
+  }
+  .reels { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .reel {
+    width: 48px; height: 48px; border: 1.5px solid var(--line);
+    border-radius: 50%; position: relative; flex-shrink: 0; background: var(--card);
+  }
+  .reel::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1.5px dashed var(--line); border-radius: 50%;
+  }
+  .reel::after {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: 12px; height: 12px; margin: -6px;
+    border: 1.5px solid var(--line); border-radius: 50%; background: var(--deck);
+  }
+  .spin { animation: rot 2.8s linear infinite; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .track-info { text-align: center; overflow: hidden; flex: 1; }
+  .t-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .eq { display: flex; justify-content: center; align-items: flex-end; gap: 3px; height: 14px; margin-top: 8px; }
+  .eq span { width: 3px; height: 4px; background: var(--accent); border-radius: 1px; transition: height .15s; }
+  .playing .eq span:nth-child(1) { animation: eq1 .6s infinite alternate; }
+  .playing .eq span:nth-child(2) { animation: eq2 .45s infinite alternate; }
+  .playing .eq span:nth-child(3) { animation: eq1 .5s infinite alternate .1s; }
+  .playing .eq span:nth-child(4) { animation: eq2 .4s infinite alternate .2s; }
+  .playing .eq span:nth-child(5) { animation: eq1 .55s infinite alternate; }
+  @keyframes eq1 { to { height: 14px; } }
+  @keyframes eq2 { to { height: 10px; } }
+  .bar-wrap { margin: 12px 0 6px; height: 14px; display: flex; align-items: center; cursor: pointer; }
+  .bar { width: 100%; height: 6px; border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); overflow: hidden; }
+  .fill { height: 100%; width: 0%; background: var(--accent); }
+  .times { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+  .btns { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; margin-top: 12px; }
+  .hw-btn {
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 12px;
+    cursor: pointer; background: var(--card); color: var(--ink);
+    box-shadow: 0 2px 0 var(--line); transition: transform .08s;
+  }
+  .hw-btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn-play { background: var(--accent); color: #fff; }
+  .scratch-box {
+    position: relative; border: 1.5px solid var(--line);
+    border-radius: 12px; overflow: hidden; background: var(--deck);
+  }
+  .secret {
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px; line-height: 1.52; color: var(--ink);
+  }
+  .secret-meta {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 8px;
+    margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--muted);
+    font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--muted);
+  }
+  .s-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; font-size: 11px; color: var(--muted);
+  }
+  .reset-link {
+    background: none; border: none; padding: 2px 0; color: var(--ink);
+    font-family: inherit; font-size: 11px; font-weight: 700;
+    text-decoration: underline; cursor: pointer;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .receipt {
+    background: #FAF8F5; color: #181818;
+    border: 1.5px dashed #888; border-radius: 6px;
+    padding: 14px; margin-top: 12px; font-size: 11.5px; line-height: 1.6;
+  }
+  .r-top { text-align: center; border-bottom: 1px dashed #888; padding-bottom: 8px; margin-bottom: 10px; }
+  .r-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; opacity: 0; transform: translateY(4px); transition: .25s; }
+  .r-row.show { opacity: 1; transform: none; }
+  .r-foot { display: none; text-align: center; border-top: 1px dashed #888; padding-top: 10px; margin-top: 10px; font-size: 10.5px; font-weight: 700; }
+  .barcode {
+    height: 26px; margin: 4px auto 8px; width: 164px;
+    background: repeating-linear-gradient(90deg,#181818 0 2px,transparent 2px 5px,#181818 5px 8px,transparent 8px 10px);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="pill"><span class="led"></span>ДЛЯ НЕЛЛЫ // СИГНАЛ № 333</div>
+    <button class="mode-btn" id="modeBtn">☾ НОЧЬ</button>
+  </div>
+  <p class="intro">Небольшая посылка на расстоянии. Включи звук, прежде чем стирать карточку.</p>
+
+  <div class="unit" id="u1">
+    <div class="u-head"><span>UNIT 01 // ПРОИГРЫВАТЕЛЬ</span><span class="badge" id="st">STANDBY</span></div>
+    <div class="deck">
+      <div class="reels">
+        <div class="reel" id="r1"></div>
+        <div class="track-info">
+          <div class="t-title">who am i - nttrl — провода</div>
+          <div class="t-sub">slowed + reverb</div>
+          <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="reel" id="r2"></div>
+      </div>
+      <div class="bar-wrap" id="seek"><div class="bar"><div class="fill" id="fill"></div></div></div>
+      <div class="times"><span id="cur">00:00</span><span>CH // 333</span><span id="dur">--:--</span></div>
+    </div>
+    <div class="btns">
+      <button class="hw-btn btn-play" id="playBtn">▶ PLAY TRACK</button>
+      <button class="hw-btn" id="spdBtn">SPEED 1.0X</button>
+    </div>
+    <audio id="aud" src="provoda.mp3" preload="metadata" loop></audio>
+  </div>
+
+  <div class="unit">
+    <div class="u-head"><span>UNIT 02 // СКРЫТОЕ СООБЩЕНИЕ</span><span class="badge" id="pct">0% CLEARED</span></div>
+    <div class="scratch-box" id="sBox">
+      <div class="secret">
+        Знаешь, иногда между людьми тысячи километров, разные города и куча своих дел — но ощущение такое, будто ты всё равно рядом. Ты для меня по-настоящему близкий и дорогой человек. Мне правда ценно всё, что между нами есть: каждый наш разговор, твоё настроение, твоя поддержка и то, какая ты настоящая. И сколько бы километров нас сейчас ни разделяло, это вообще ничего не меняет — я очень тобой дорожу, всегда на твоей стороне и жду момента, когда мы наконец увидимся вживую.
+        <div class="secret-meta">
+          <span>ДЛЯ НЕЛЛЫ:<br>ЛИЧНО</span>
+          <span style="text-align:right">[СИГНАЛ №<br>333]</span>
+        </div>
+      </div>
+      <canvas id="pad"></canvas>
+    </div>
+    <div class="s-foot">
+      <span>Сотри защитный слой пальцем</span>
+      <button class="reset-link" id="rstBtn">Сбросить</button>
+    </div>
+  </div>
+
+  <div class="unit">
+    <div class="u-head"><span>UNIT 03 // ТЕРМОПЕЧАТЬ ЧЕКА № 333</span><span class="badge" id="prSt">80MM PAPER</span></div>
+    <button class="hw-btn" style="width:100%" id="prBtn">🖨 НАПЕЧАТАТЬ ЧЕК № 333</button>
+    <div class="receipt">
+      <div class="r-top"><b>ЧЕК № 333</b><br>ПОЛУЧАТЕЛЬ: ИОНЕЛА (НЕЛЛА)</div>
+      <div id="rList"><div style="text-align:center;color:#777">[ НАЖМИ КНОПКУ ПЕЧАТИ ]</div></div>
+      <div class="r-foot" id="rFoot">
+        <div class="barcode"></div>
+        РАССТОЯНИЕ — ВРЕМЕННО. ТЫ — ВАЖНА.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const body = document.body, modeBtn = document.getElementById('modeBtn');
+modeBtn.onclick = () => {
+  body.classList.toggle('dark');
+  modeBtn.textContent = body.classList.contains('dark') ? '☀ БУМАГА' : '☾ НОЧЬ';
+};
+
+const aud = document.getElementById('aud'), playBtn = document.getElementById('playBtn'),
+      spdBtn = document.getElementById('spdBtn'), st = document.getElementById('st'),
+      u1 = document.getElementById('u1'), r1 = document.getElementById('r1'), r2 = document.getElementById('r2'),
+      fill = document.getElementById('fill'), cur = document.getElementById('cur'), dur = document.getElementById('dur');
+
+const fmt = s => isNaN(s) ? '--:--' : String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+aud.addEventListener('loadedmetadata', () => dur.textContent = fmt(aud.duration));
+aud.addEventListener('error', () => st.textContent = 'NO MP3');
+aud.addEventListener('timeupdate', () => {
+  cur.textContent = fmt(aud.currentTime);
+  if (aud.duration) fill.style.width = (aud.currentTime / aud.duration * 100) + '%';
+});
+
+playBtn.onclick = () => {
+  if (aud.paused) {
+    aud.play().then(() => {
+      playBtn.textContent = '❚❚ PAUSE'; st.textContent = 'ON AIR';
+      u1.classList.add('playing'); r1.classList.add('spin'); r2.classList.add('spin');
+    }).catch(() => st.textContent = 'ERR');
+  } else {
+    aud.pause(); playBtn.textContent = '▶ PLAY TRACK'; st.textContent = 'PAUSED';
+    u1.classList.remove('playing'); r1.classList.remove('spin'); r2.classList.remove('spin');
+  }
+};
+
+let slow = false;
+spdBtn.onclick = () => {
+  slow = !slow;
+  aud.preservesPitch = false;
+  aud.playbackRate = slow ? 0.88 : 1.0;
+  spdBtn.textContent = slow ? 'SPEED 0.88X' : 'SPEED 1.0X';
+};
+
+document.getElementById('seek').onclick = e => {
+  if (!aud.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  aud.currentTime = ((e.clientX - r.left) / r.width) * aud.duration;
+};
+
+const pad = document.getElementById('pad'), ctx = pad.getContext('2d'), pct = document.getElementById('pct');
+let down = false, moves = 0;
+
+function initPad() {
+  const b = document.getElementById('sBox').getBoundingClientRect();
+  pad.style.display = 'block';
+  pad.width = b.width; pad.height = b.height;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#C6C0B5'; ctx.fillRect(0, 0, pad.width, pad.height);
+  ctx.strokeStyle = 'rgba(24,24,24,0.12)';
+  for (let i = -pad.height; i < pad.width; i += 10) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + pad.height, pad.height); ctx.stroke();
+  }
+  ctx.fillStyle = '#181818'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+  ctx.fillText('[ СОТРИ ЗАЩИТНЫЙ СЛОЙ ]', pad.width / 2, pad.height / 2 + 4);
+  pct.textContent = '0% CLEARED';
+  moves = 0;
+}
+window.addEventListener('load', initPad);
+document.getElementById('rstBtn').onclick = initPad;
+
+function scratch(x, y) {
+  const r = pad.getBoundingClientRect();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.arc(x - r.left, y - r.top, 24, 0, Math.PI * 2); ctx.fill();
+  if (++moves % 8 === 0) {
+    const d = ctx.getImageData(0, 0, pad.width, pad.height).data;
+    let clear = 0;
+    for (let i = 3; i < d.length; i += 32) if (d[i] === 0) clear++;
+    const p = Math.min(100, Math.round(clear / (d.length / 32) * 100));
+    pct.textContent = p + '% CLEARED';
+    if (p > 65) { pad.style.display = 'none'; pct.textContent = '100% CLEARED'; }
+  }
+}
+pad.onpointerdown = e => { down = true; scratch(e.clientX, e.clientY); };
+window.onpointerup = () => down = false;
+pad.onpointermove = e => { if (down) scratch(e.clientX, e.clientY); };
+
+let actx = null;
+function unlockAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!actx) actx = new AC();
+  if (actx.state === 'suspended') actx.resume();
+  const buf = actx.createBuffer(1, 1, 22050);
+  const src = actx.createBufferSource();
+  src.buffer = buf;
+  src.connect(actx.destination);
+  src.start(0);
+}
+
+function playPrintSound(isCut) {
+  if (!actx) return;
+  if (actx.state === 'suspended') actx.resume();
+  const now = actx.currentTime;
+  if (isCut) {
+    const len = Math.floor(actx.sampleRate * 0.14);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+    const noise = actx.createBufferSource(); noise.buffer = buf;
+    const flt = actx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1800;
+    const g = actx.createGain(); g.gain.setValueAtTime(0.45, now);
+    noise.connect(flt); flt.connect(g); g.connect(actx.destination);
+    noise.start(now);
+    return;
+  }
+  const len = Math.floor(actx.sampleRate * 0.22);
+  const buf = actx.createBuffer(1, len, actx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+  const noise = actx.createBufferSource(); noise.buffer = buf;
+  const flt = actx.createBiquadFilter(); flt.type = 'highpass'; flt.frequency.value = 1100;
+  const ng = actx.createGain();
+  ng.gain.setValueAtTime(0.22, now);
+  ng.gain.exponentialRampToValueAtTime(0.01, now + 0.21);
+  noise.connect(flt); flt.connect(ng); ng.connect(actx.destination);
+  noise.start(now);
+
+  for (let k = 0; k < 7; k++) {
+    const t = now + k * 0.028;
+    const osc = actx.createOscillator(), g = actx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(950 + (k % 3) * 280, t);
+    g.gain.setValueAtTime(0.16, t);
+    g.gain.exponentialRampToValueAtTime(0.005, t + 0.02);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); osc.stop(t + 0.022);
+  }
+}
+
+const lines = [
+  ['01. ТЫ ДЛЯ МЕНЯ', 'ОЧЕНЬ ДОРОГА'],
+  ['02. НАША СВЯЗЬ', 'ВНЕ КИЛОМЕТРОВ'],
+  ['03. ЗНАК ВСЕЛЕННОЙ', '333'],
+  ['04. СТАТУС', 'ВСЕГДА РЯДОМ']
+];
+document.getElementById('prBtn').onclick = function() {
+  unlockAudio();
+  this.disabled = true;
+  document.getElementById('prSt').textContent = 'PRINTING...';
+  const list = document.getElementById('rList'); list.innerHTML = '';
+  lines.forEach((l, i) => {
+    setTimeout(() => {
+      playPrintSound(false);
+      const row = document.createElement('div'); row.className = 'r-row';
+      row.innerHTML = `<span>${l[0]}</span><b>${l[1]}</b>`;
+      list.appendChild(row);
+      requestAnimationFrame(() => row.classList.add('show'));
+      if (i === lines.length - 1) {
+        setTimeout(() => {
+          playPrintSound(true);
+          document.getElementById('rFoot').style.display = 'block';
+          document.getElementById('prSt').textContent = 'DONE';
+          document.getElementById('prBtn').disabled = false;
+        }, 320);
+      }
+    }, i * 380);
+  });
+};
+</script>
+</body>
+</html>
