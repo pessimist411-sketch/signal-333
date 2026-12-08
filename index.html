@@ -1,1 +1,376 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARCHIVE // 333 — НЕЛЛА</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono with Cyrillic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --bg-primary: #F3F1EC;
+            --bg-secondary: #EAE7DF;
+            --bg-card: #FAF9F6;
+            --ink-primary: #141414;
+            --ink-secondary: #5C5B57;
+            --border-color: #141414;
+            --border-subtle: rgba(20, 20, 20, 0.16);
+            --accent-orange: #E04F33;
+            --reel-fill: #141414;
+            --receipt-bg: #FFFFFF;
+            --receipt-ink: #141414;
+        }
+
+        body.darkroom {
+            --bg-primary: #0E0E0E;
+            --bg-secondary: #161616;
+            --bg-card: #141414;
+            --ink-primary: #ECEAE4;
+            --ink-secondary: #8A8882;
+            --border-color: #363636;
+            --border-subtle: rgba(236, 234, 228, 0.14);
+            --accent-orange: #E04F33;
+            --reel-fill: #ECEAE4;
+            --receipt-bg: #1B1B1B;
+            --receipt-ink: #ECEAE4;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--ink-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle Tactile Paper Grain Overlay */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Crisp Industrial Unit Borders */
+        .unit-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .unit-inset {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        /* Physical Tactile Button Press */
+        .tactile-btn {
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 0 var(--border-color);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.2s ease;
+        }
+        .tactile-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 var(--border-color);
+        }
+
+        /* Tape Reel Rotation */
+        @keyframes spinReel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .reel-spinning {
+            animation: spinReel 4.5s linear infinite;
+        }
+
+        /* Thermal Receipt Print Slide & Sawtooth Edge */
+        .receipt-paper {
+            background-color: var(--receipt-bg);
+            color: var(--receipt-ink);
+            border-left: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .receipt-line {
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .receipt-line.printed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scratch Canvas Cursor */
+        #scratchCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Custom Toggle Switch */
+        .switch-track {
+            width: 44px;
+            height: 24px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            position: relative;
+            transition: background-color 0.25s ease;
+        }
+        .switch-thumb {
+            width: 16px;
+            height: 16px;
+            background-color: var(--ink-primary);
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+        }
+        body.darkroom .switch-thumb {
+            transform: translateX(20px);
+            background-color: var(--accent-orange);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 py-6 sm:py-10">
+
+    <!-- Subtle Analog Grain -->
+    <div class="paper-grain"></div>
+
+    <!-- Main Container (Swiss Editorial Grid Column) -->
+    <div class="w-full max-w-[440px] flex flex-col gap-5 relative z-10">
+
+        <!-- =========================================================
+             1. TOP TECHNICAL HEADER STAMP
+        ========================================================== -->
+        <header class="unit-box rounded-lg px-4 py-3 flex items-center justify-between text-[11px] font-mono-tech tracking-wider uppercase">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#E04F33]"></span>
+                <span class="font-semibold">ДЛЯ НЕЛЛЫ // СИГНАЛ № 333</span>
+            </div>
+            <div id="liveClock" class="text-[var(--ink-secondary)] tabular-nums">
+                22:33
+            </div>
+        </header>
+
+        <!-- Intro Editorial Note -->
+        <div class="px-1 py-1">
+            <p class="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                Высоковольтные провода между двумя городами. Включи звук, прежде чем стирать карточку.
+            </p>
+        </div>
+
+        <!-- =========================================================
+             2. POCKET AUDIO SYNTHESIZER / TAPE LOOP UNIT
+        ========================================================== -->
+        <section class="unit-box rounded-xl p-4 sm:p-5">
+            <!-- Unit Top Label -->
+            <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-secondary)]">
+                    UNIT 01 // ПРОИГРЫВАТЕЛЬ
+                </span>
+                <span id="audioStatusBadge" class="font-mono-tech text-[10px] px-2 py-0.5 rounded border border-[var(--border-subtle)] text-[var(--ink-secondary)]">
+                    STANDBY
+                </span>
+            </div>
+
+            <!-- Tape Window Display -->
+            <div class="unit-inset rounded-lg p-4 mb-4">
+                <div class="flex items-center justify-between gap-4 mb-4">
+                    <!-- Left Reel -->
+                    <div class="w-14 h-14 rounded-full border border-[var(--border-color)] flex items-center justify-center bg-[var(--bg-card)]">
+                        <svg id="reelLeft" class="w-9 h-9 text-[var(--ink-primary)]" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="18" y1="4" x2="18" y2="11" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="18" y1="25" x2="18" y2="32" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="4" y1="18" x2="11" y2="18" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="25" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <!-- Center Track Metadata & Spectrum Bars -->
+                    <div class="flex-1 text-center overflow-hidden">
+                        <div class="font-mono-tech text-[11px] font-semibold truncate">
+                            who am i - nttrl — провода
+                        </div>
+                        <div class="font-mono-tech text-[10px] text-[var(--ink-secondary)] mt-0.5">
+                            slowed + reverb
+                        </div>
+
+                        <!-- Real-time 10-bar Audio Visualizer -->
+                        <div id="visualizerBars" class="flex items-end justify-center gap-1 h-5 mt-2.5">
+                            <span class="w-1 bg-[var(--accent-orange)] h-1.5 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-2 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-1 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--accent-orange)] h-2.5 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-1.5 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-2 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--accent-orange)] h-1 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-2.5 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--ink-primary)] h-1.5 transition-all duration-100"></span>
+                            <span class="w-1 bg-[var(--accent-orange)] h-2 transition-all duration-100"></span>
+                        </div>
+                    </div>
+
+                    <!-- Right Reel -->
+                    <div class="w-14 h-14 rounded-full border border-[var(--border-color)] flex items-center justify-center bg-[var(--bg-card)]">
+                        <svg id="reelRight" class="w-9 h-9 text-[var(--ink-primary)]" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                            <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="18" y1="4" x2="18" y2="11" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="18" y1="25" x2="18" y2="32" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="4" y1="18" x2="11" y2="18" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="25" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Interactive Scrubbing Progress Bar & Timing -->
+                <div class="pt-1">
+                    <div id="progressTrack" onclick="seekTrack(event)" class="w-full h-2.5 rounded-sm bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden cursor-pointer relative">
+                        <div id="progressFill" class="h-full bg-[#E04F33] w-0 transition-all duration-100"></div>
+                    </div>
+                    <div class="flex items-center justify-between font-mono-tech text-[10px] text-[var(--ink-secondary)] mt-1.5 tabular-nums">
+                        <span id="currentTimeLabel">00:00</span>
+                        <span id="trackSourceHint" class="uppercase">TAPE: PROVODA.MP3</span>
+                        <span id="durationTimeLabel">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local MP3 Audio Element from the same directory -->
+            <audio id="bg-audio" src="provoda.mp3" preload="auto" loop></audio>
+
+            <!-- Tactile Controls Row -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button id="playStopBtn" onclick="toggleTapePlayback()" class="col-span-2 tactile-btn rounded-lg py-3 px-4 bg-[#E04F33] text-white font-mono-tech text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                    <span id="playIcon">▶</span>
+                    <span id="playLabel">PLAY TRACK</span>
+                </button>
+
+                <button onclick="shiftTapePitch()" class="tactile-btn rounded-lg py-3 px-2 bg-[var(--bg-secondary)] text-[var(--ink-primary)] font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-wider flex items-center justify-center cursor-pointer">
+                    <span id="pitchLabel">SPEED 1.0x</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. INTERACTIVE SCRATCH-OFF CARD (HTML5 CANVAS)
+        ========================================================== -->
+        <section class="unit-box rounded-xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-secondary)]">
+                    UNIT 02 // СКРЫТОЕ СООБЩЕНИЕ
+                </span>
+                <span id="scratchPercentBadge" class="font-mono-tech text-[10px] text-[var(--ink-secondary)]">
+                    0% CLEARED
+                </span>
+            </div>
+
+            <!-- Scratch Container -->
+            <div id="scratchWrapper" class="relative w-full h-64 sm:h-60 rounded-lg border border-[var(--border-color)] overflow-hidden select-none bg-[var(--bg-secondary)]">
+                <!-- Underneath Revealed Note -->
+                <div class="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto">
+                    <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#E04F33] font-semibold">
+                        ДЛЯ НЕЛЛЫ // ЛИЧНО
+                    </div>
+                    <p class="text-[12.5px] sm:text-[13.5px] leading-relaxed font-normal text-[var(--ink-primary)] my-1.5">
+                        Знаешь, иногда между людьми тысячи километров, разные часовые пояса и куча дел — но ощущение такое, будто мы всё равно на одной волне. Как те самые провода из твоего трека, которые тянутся через ночь и не дают связи оборваться. Ты для меня очень дорогой и по-настоящему близкий человек. Мне правда ценно всё, что между нами есть — каждый разговор, твоё настроение, твоё присутствие. И сколько бы километров нас сейчас ни разделяло, это вообще ничего не меняет: я очень тобой дорожу и жду момента, когда мы наконец увидимся вживую.
+                    </p>
+                    <div class="font-mono-tech text-[10px] text-[var(--ink-secondary)] flex justify-between">
+                        <span>ЛИНИЯ СВЯЗИ: АКТИВНА</span>
+                        <span>[СИГНАЛ № 333]</span>
+                    </div>
+                </div>
+
+                <!-- Metallic Foil Canvas Layer -->
+                <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full z-10 transition-opacity duration-500"></canvas>
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono-tech text-[var(--ink-secondary)]">
+                <span>Сотри защитный слой пальцем</span>
+                <button onclick="resetScratchCard()" class="underline hover:text-[var(--ink-primary)] cursor-pointer">
+                    Сбросить
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. INTERACTIVE THERMAL RECEIPT PRINTER ("Чек № 333")
+        ========================================================== -->
+        <section class="unit-box rounded-xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-secondary)]">
+                    UNIT 03 // ТЕРМОПЕЧАТЬ ЧЕКА № 333
+                </span>
+                <span class="font-mono-tech text-[10px] text-[var(--ink-secondary)]">
+                    80MM PAPER
+                </span>
+            </div>
+
+            <!-- Printer Slot -->
+            <div class="w-full h-3 rounded-full bg-[#141414] border border-[var(--border-subtle)] mb-0 relative z-20"></div>
+
+            <!-- Receipt Paper Output Area -->
+            <div class="px-2 -mt-1.5">
+                <div id="receiptBody" class="receipt-paper px-4 pt-5 pb-4 font-mono-tech text-[12px] shadow-sm">
+                    <!-- Receipt Header (Always Visible) -->
+                    <div class="text-center border-b border-dashed border-current/30 pb-3 mb-3">
+                        <div class="font-bold text-sm tracking-widest">ЧЕК № 333</div>
+                        <div class="text-[10px] opacity-70 mt-0.5">ПОЛУЧАТЕЛЬ: ИОНЕЛА (НЕЛЛА)</div>
+                        <div id="receiptTimestamp" class="text-[10px] opacity-60 mt-0.5">08.12.2026 • 22:33</div>
+                    </div>
+
+                    <!-- Dynamic Printed Line Items -->
+                    <div id="receiptItemsContainer" class="flex flex-col gap-2.5 text-[11px] sm:text-[12px]">
+                        <div id="receiptPlaceholder" class="text-center py-4 opacity-50 text-[11px]">
+                            [ НАЖМИТЕ КНОПКУ НИЖЕ ДЛЯ ПЕЧАТИ ]
+                        </div>
+                    </div>
+
+                    <!-- Receipt Footer & Barcode (Revealed after printing) -->
+                    <div id="receiptFooter" class="hidden mt-4 pt-3 border-t border-dashed border-current/30 text-center">
+                        <!-- Crisp SVG Barcode -->
+                        <svg class="w-44 h-10 mx-auto text-current mb-2.5" viewBox="0 0 180 40" fill="currentColor">
+                            <rect x="4" y="0" width="2" height="32"/>
+                            <rect x="9" y="0" width="4" height="32"/>
+                            <rect x="16" y="0" width="1" height="32"/>
+                            <rect x="21" y="0" width="3" height="32"/>
+                            <rect x="28" y="0" width="2" height="32"/>
+                            <rect x="34" y="0" width="5" height="32"/>
+                            <rect x="43" y="0" width="1" height="32"/>
+                            <rect x="48" y="0" width="3" height="32"/>
+                            <rect x="55" y="0" width="2" height="32"/>
+                            <rect x="61" y="0" width="4" height="32"/>
+                            <rect x="69" y="0" width="2" height="32"/>
+                            <rect x="75" y="0" width="1" height="32"/>
+                            <rect x="80" y="0" width="4" height="32"/>
+                            <rect x="88" y="0" width="2" height="32"/>
+                            <rect x="94" y="0" width="3" height="32"/>
+                            <rect x="101" y="0" width="1" height="32"/>
+                            <rect x="106" y="0" width="5" height="32"/>
+                            <rect x="115" y="0" width="2" height="32"/>
+                            <rect x="121" y="0" width="3" height="32"/>
+                            <rect x="128" y="0" width="1" height="32"/>
+                            <rect x="133" y="0" width="4" height="32"/>
